@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Macalester PDE course project on stimulus response and wave propagation in the FitzHugh–Nagumo model.">
+  <title>FitzHugh–Nagumo Waves · Floyd Liu</title>
+  <link rel="icon" href="../../images/fenfen1.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/website.css">
+  <script src="../../assets/fhn.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="../../index.html">
+        <img src="../../images/fenfen1.png" alt="" width="32" height="32">
+        Floyd Liu
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="../../index.html#research">Research</a>
+        <a href="../../project.html">Projects</a>
+        <a href="../../gallery_v2.html">Gallery</a>
+        <a href="../../cats.html">Cats</a>
+        <a class="nav-cv" href="../../cv/Yucheng_Liu_CV.pdf">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-intro">
+      <p class="overline">Partial differential equations · Fall 2026</p>
+      <h1>FitzHugh–Nagumo Waves</h1>
+      <p class="intro">When does a local disturbance die out, and when does it launch a wave? Our course project studies this question in a two-dimensional reaction–diffusion model.</p>
+      <div class="actions">
+        <a class="button" href="#long-time-waves">Watch the long-time simulation ↓</a>
+        <a class="button button-outline" href="../../project.html">All projects</a>
+      </div>
+    </div>
+    <div class="container detail-body">
+      <section id="long-time-waves" class="long-wave-section" aria-labelledby="long-wave-title">
+        <h2 id="long-wave-title">Long-time waves: <i>t</i> = 8000</h2>
+        <p>These are animations from our final simulations, using the stable initial condition and stimulus amplitudes <i>A</i><sub>1</sub> = 2 and <i>A</i><sub>2</sub> = −1.5. Switch between periodic and no-flux (Neumann) boundaries to compare the long-time excitation and recovery fields.</p>
+        <div class="wave-controls" role="group" aria-label="Simulation controls">
+          <button class="mini-button" type="button" data-boundary="periodic" aria-pressed="true">Periodic</button>
+          <button class="mini-button ghost-button" type="button" data-boundary="neumann" aria-pressed="false">Neumann</button>
+          <button class="mini-button ghost-button" type="button" id="wave-toggle" aria-pressed="false">Show final frame</button>
+        </div>
+        <figure class="science-figure long-wave-figure">
+          <img id="wave-image" src="fhn-periodic-t8000.gif" width="800" height="360" alt="Time evolution of excitation and recovery up to t = 8000, with periodic boundary conditions.">
+          <figcaption id="wave-caption">Periodic boundaries · stable initial condition · animation through <i>t</i> = 8000.</figcaption>
+        </figure>
+        <p class="wave-download"><a id="wave-open" href="fhn-periodic-t8000.gif">Open periodic GIF</a> · <a href="fhn-neumann-t8000.gif">Open Neumann GIF</a></p>
+      </section>
+      <h2>Response to a local stimulus</h2>
+      <figure class="science-figure">
+        <img src="fhn-2d-local-stimulus.png" width="1800" height="900" alt="Heat maps at times minus 2, 0, 24, and 60. A circular excitation front expands after the stimulus ends, and the recovery field changes more slowly.">
+        <figcaption>Excitation above, recovery below. The current switches off at <i>t</i> = 0, and the front continues to expand in this simulation.</figcaption>
+      </figure>
+      <h2>The model</h2>
+      <p>Excitation <i>u</i> responds quickly to an applied current. Recovery <i>v</i> changes more slowly and feeds back into the excitation equation. Diffusion couples neighboring points.</p>
+      <div class="equations" role="group" aria-label="Reaction–diffusion equations">
+        <p><i>u</i><sub>t</sub> = <i>D</i><sub>u</sub> Δ<i>u</i> + <i>u</i> − <i>u</i><sup>3</sup> − <i>v</i> + <i>I</i><sub>ext</sub>(<i>x</i>, <i>y</i>, <i>t</i>)</p>
+        <p><i>v</i><sub>t</sub> = <i>D</i><sub>v</sub> Δ<i>v</i> + ε(<i>u</i> − <i>b</i><i>v</i> + <i>a</i>)</p>
+      </div>
+      <p>To produce the snapshots, we start from a spatially uniform resting state and apply a current inside a small disk. We then follow both fields after turning the current off.</p>
+      <h2>Comparing boundary conditions</h2>
+      <p>We also ran the model with periodic, no-flux (Neumann), and fixed-value (Dirichlet) boundaries. The comparison below shows how differently the excitation front behaves at the edges of the domain.</p>
+      <figure class="science-figure">
+        <a href="boundary-comparison.jpg" aria-label="Open the boundary comparison figure at full size">
+          <img src="boundary-comparison.jpg" width="3183" height="1551" alt="Three time series of excitation heat maps, one for each boundary condition. The fronts interact differently with the edges under periodic, no-flux, and fixed-value boundaries." loading="lazy">
+        </a>
+        <figcaption>Excitation under the three boundary conditions. Select the figure to see the time labels and color scale at full size.</figcaption>
+      </figure>
+      <p class="background-link"><a href="https://www.scholarpedia.org/article/FitzHugh-Nagumo">Background on the FitzHugh–Nagumo model</a></p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Floyd Liu</p>
+        <p class="footer-location">Saint Paul, Minnesota</p>
+      </div>
+      <nav aria-label="Contact and personal pages">
+        <a href="mailto:fliu3@macalester.edu">Email</a>
+        <a href="https://github.com/flo0o0oyd">GitHub</a>
+        <a href="https://www.linkedin.com/in/floyd-liu-a2423b319">LinkedIn</a>
+        <a href="../../gallery_v2.html">Photography</a>
+        <a href="../../cats.html">Cats</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,90 @@
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[left=0.7in,right=0.7in,top=0.61in,bottom=0.61in]{geometry}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+
+\definecolor{ink}{HTML}{14262B}
+\definecolor{green}{HTML}{24594E}
+\hypersetup{
+  colorlinks=true, urlcolor=green,
+  pdftitle={Curriculum Vitae - Yucheng (Floyd) Liu},
+  pdfauthor={Yucheng Liu}
+}
+\color{ink}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\raggedbottom
+\setlist[itemize]{leftmargin=1.2em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries\color{green}}{}{0pt}{}[\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\newcommand{\entry}[2]{\noindent\textbf{#1}\hfill #2\par}
+
+\begin{document}
+
+{\Huge\bfseries Yucheng (Floyd) Liu}\par
+\vspace{2pt}
+Saint Paul, MN \enspace $\cdot$ \enspace
+\href{mailto:fliu3@macalester.edu}{fliu3@macalester.edu} \enspace $\cdot$ \enspace
+\href{https://flo0o0oyd.github.io/}{flo0o0oyd.github.io} \enspace $\cdot$ \enspace
+\href{https://github.com/flo0o0oyd}{GitHub}
+
+\section*{Education}
+\entry{Macalester College, B.A. in Mathematics with departmental honors}{Dec. 2026 (expected)}
+Honors thesis advised by Andrew Beveridge.\par
+Selected coursework: advanced real analysis, topology, graph theory, discrete optimization, and PDEs.\par
+\smallskip
+\entry{Budapest Semesters in Mathematics}{Fall 2025}
+Selected coursework: advanced combinatorics, conjecture and proof, Lie groups, and theory of computing.\par
+
+\section*{Publications and Preprints}
+Andrew Beveridge, Yufan Hu, and \textbf{Yucheng Liu}. Lehmer Codes and the Reverse-Complement Mapping from \mbox{32-1}-Avoiding Permutations to \mbox{3-21}-Avoiding Permutations.
+\textit{Enumerative Combinatorics and Applications} \textbf{7}(2), S2R9 (2027).
+\href{https://doi.org/10.54550/ECA2027V7S2R9}{DOI} \enspace
+\href{https://arxiv.org/abs/2607.26900}{arXiv:2607.26900}.
+
+Andrew Beveridge, Yufan Hu, and \textbf{Yucheng Liu}. Maximal Lehmer Codes for Permutations with Classical and Consecutive 321-Avoidance.
+Preprint (2026). \href{https://arxiv.org/abs/2609.33137}{arXiv:2609.33137}.
+
+\section*{Research}
+\entry{Honors Researcher in Combinatorics, Macalester College}{Mar. 2025--Dec. 2026}
+\href{https://digitalcommons.macalester.edu/mathcs_honors/105/}{\textit{Recursive Dyck Path Bijections for Pattern Avoiding Permutations}}
+\begin{itemize}
+  \item Developed four of the six recursive bijections between Dyck paths and pattern-avoiding Lehmer codes, and proved their invertibility.
+  \item Related Dyck path statistics to Lehmer code statistics, including Dyck path area and permutation inversion number in the 312-avoiding case.
+\end{itemize}
+
+\entry{Summer Researcher in Enumerative Combinatorics, Macalester College}{May--Aug. 2026}
+\begin{itemize}
+  \item Studied maximal Lehmer codes for all 66 pairs of length-three vincular patterns. Used SageMath to explore statistics and test conjectures.
+  \item Proved enumerative and bijective results for maximal and maximum-weight codes, including families counted by Fibonacci and Padovan numbers.
+\end{itemize}
+
+\entry{Research Assistant in Topological Data Analysis, Macalester College}{May--Aug. 2025}
+\begin{itemize}
+  \item Built Python workflows for constructing and analyzing term co-occurrence networks over time from about 20 million edges.
+\end{itemize}
+
+\section*{Presentations}
+\textit{A Bijection for Maximal 321-Type Lehmer Codes}, Joint Mathematics Meetings, undergraduate poster session, Chicago, Jan. 2027 (scheduled).
+
+\textit{Recursive Dyck Path Bijections for Pattern-Avoiding Lehmer Codes}, honors defense, Macalester College, Nov. 2026.
+
+\textit{A Bijection for Maximal 321-Type Lehmer Codes}, Summer Research Showcase, Macalester College, Oct. 2026.
+
+\section*{Honors and Awards}
+Wagon Competition Prize, Macalester MSCS Department (2026) \\
+Jerry Heuer MAA-NCS Team Competition, team first place, perfect score (2026) \\
+Konhauser Problemfest, team first place (2026) \\
+William Lowell Putnam Mathematical Competition, score 20 (2024)
+
+\section*{Teaching}
+\entry{Mathematics Course Preceptor, Macalester College}{Sept. 2024--Dec. 2026}
+Calculus II, Discrete Mathematics, Combinatorics, and Graph Theory. Held office hours and gave feedback on proofs.
+
+\end{document}

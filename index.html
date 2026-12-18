@@ -1,44 +1,193 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Floyd's Space</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Stack+Sans+Notch:wght@200..700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style_floyd_cover.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Floyd Liu. Enumerative combinatorics, pattern-avoiding permutations, and computational mathematics.">
+  <title>Floyd Liu · Math &amp; other things</title>
+  <link rel="icon" href="images/fenfen1.png" type="image/png">
+  <link rel="stylesheet" href="assets/website.css">
+  <script src="assets/home.js" defer></script>
 </head>
-<body>
-
-
-  <main class="maincover">
-
-  <div class="hover-section">
-    <div class="photocover">
-      <a href="about_v2.html" title="Click on me!">
-      <img src="images/portrait3.png" alt="Portrait">
+<body class="home-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="wordmark" href="index.html">
+        <img src="images/fenfen1.png" alt="" width="32" height="32">
+        Floyd Liu
       </a>
+      <nav aria-label="Main navigation">
+        <a href="#research">Research</a>
+        <a href="project.html">Projects</a>
+        <a href="gallery_v2.html">Gallery</a>
+        <a href="cats.html">Cats</a>
+        <a class="nav-cv" href="cv/Yucheng_Liu_CV.pdf">CV</a>
+      </nav>
     </div>
+  </header>
 
-    <div class="infocover">
-      <h2>Hello! <br>
-          I'm Floyd.</h2>
-      <p>
-        I’m a math major student exploring analysis, topology and network theory. Welcome to my personal space where I share my academic journey, projects, and interests beyond mathematics.
-      </p>
-    </div>
-  </div>
+  <main id="main">
+    <section class="container hero playful-hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <div class="identity">
+          <button class="portrait-button" id="portrait-toggle" type="button" aria-pressed="false" aria-label="Toggle my pixel-art portrait" title="Click my portrait!">
+            <img id="pixel-portrait" src="images/portrait3.png" alt="My pixel-art self-portrait" width="256" height="256">
+          </button>
+          <div>
+            <p class="hero-hello">Hi there! I'm</p>
+            <h1 id="name">Floyd Liu</h1>
+          </div>
+        </div>
+        <p class="intro">I study enumerative combinatorics at Macalester College. My research with Andrew Beveridge connects pattern-avoiding permutations, Lehmer codes, and Dyck paths through bijections.</p>
+        <p class="personal-note">Outside of math, I like drawing pixel art, photography, and cats.</p>
+        <div class="actions">
+          <a class="button" href="#research">My research ↓</a>
+          <a class="button button-outline" href="cv/Yucheng_Liu_CV.pdf" download>Download CV</a>
+        </div>
+      </div>
 
-  <div class="footernote">
-    © 2025 Floyd Liu — All Rights Reserved
-  <div>
+      <section class="playground" aria-labelledby="playground-title">
+        <div class="playground-heading">
+          <h2 id="playground-title">Dyck path playground</h2>
+          <span class="playground-mascot" aria-hidden="true">✦</span>
+        </div>
+        <p class="playground-instructions" id="dyck-help">Click a corner to flip it, or generate a new path. Stay above the baseline!</p>
+        <canvas id="dyck-canvas" width="550" height="225" aria-describedby="dyck-help" aria-label="Interactive Dyck path; use the Flip a corner button for keyboard interaction.">An interactive Dyck path diagram.</canvas>
+        <div class="playground-controls">
+          <label class="n-control" for="dyck-n"><span>Size <output id="dyck-n-label" for="dyck-n">8</output></span><input id="dyck-n" type="range" min="3" max="12" value="8"></label>
+          <button type="button" class="mini-button" id="dyck-shuffle">Shuffle ↻</button>
+          <button type="button" class="mini-button ghost-button" id="dyck-flip">Flip a corner</button>
+        </div>
+        <div class="dyck-stats" role="status" aria-live="polite">
+          <div><span>Area</span> <strong id="dyck-area">—</strong></div>
+          <div><span>Peaks</span> <strong id="dyck-peaks">—</strong></div>
+          <div><span>Height</span> <strong id="dyck-height">—</strong></div>
+        </div>
+        <noscript><img src="assets/dyck-path.png" alt="Example of a Dyck path"><p>Enable JavaScript to play.</p></noscript>
+        <a class="playground-link" href="lehmer_code_cal.html">Explore my Dyck path bijections →</a>
+      </section>
+    </section>
 
+    <section class="container cat-garden" aria-labelledby="cat-garden-title">
+      <div class="garden-header">
+        <div>
+          <h2 id="cat-garden-title">A little cat garden</h2>
+          <p>My pixel cats are wandering. Give them a pet!</p>
+        </div>
+        <div class="garden-tools">
+          <span id="pet-count" role="status" aria-live="polite">0 pets ♡</span>
+          <button id="cat-pause" type="button" class="mini-button ghost-button" aria-pressed="false">Pause cats</button>
+        </div>
+      </div>
+      <div class="cat-yard" id="cat-yard">
+        <span class="yard-speck speck-one" aria-hidden="true">✿</span>
+        <span class="yard-speck speck-two" aria-hidden="true">✿</span>
+        <span class="yard-speck speck-three" aria-hidden="true">✿</span>
+        <span class="yard-speck speck-four" aria-hidden="true">✿</span>
+        <button class="walking-cat" style="--start-x: 12%; --start-y: 43%;" aria-label="Pet pixel cat 1" type="button"><img src="images/fenfen1.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
+        <button class="walking-cat" style="--start-x: 36%; --start-y: 65%;" aria-label="Pet pixel cat 2" type="button"><img src="images/fenfen2.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
+        <button class="walking-cat" style="--start-x: 62%; --start-y: 43%;" aria-label="Pet pixel cat 3" type="button"><img src="images/fenfen1.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
+        <button class="walking-cat" style="--start-x: 86%; --start-y: 60%;" aria-label="Pet pixel cat 4" type="button"><img src="images/fenfen2.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
+      </div>
+      <a class="garden-link" href="cats.html">Meet the real Fenfen →</a>
+    </section>
 
+    <section id="research" class="band">
+      <div class="container section-layout">
+        <div class="section-intro">
+          <h2>Research</h2>
+          <p>Papers and my Macalester honors thesis.</p>
+        </div>
+        <ol class="paper-list">
+          <li>
+            <p class="record-type">Journal article</p>
+            <h3>Lehmer Codes and the Reverse-Complement Mapping from <span class="pattern">32-1</span>-Avoiding Permutations to <span class="pattern">3-21</span>-Avoiding Permutations</h3>
+            <p class="byline">Andrew Beveridge, Yufan Hu, and Yucheng Liu</p>
+            <p class="publication"><cite>Enumerative Combinatorics and Applications</cite> 7(2), 2027, S2R9</p>
+            <div class="record-links">
+              <a href="https://ecajournal.haifa.ac.il/Volume2027/ECA2027_S2A9.pdf">Journal PDF</a>
+              <a href="https://doi.org/10.54550/ECA2027V7S2R9">DOI</a>
+              <a href="https://arxiv.org/abs/2607.26900" aria-label="arXiv preprint for the reverse-complement paper">arXiv</a>
+            </div>
+          </li>
+          <li>
+            <p class="record-type">Preprint</p>
+            <h3>Maximal Lehmer Codes for Permutations with Classical and Consecutive 321-Avoidance</h3>
+            <p class="byline">Andrew Beveridge, Yufan Hu, and Yucheng Liu</p>
+            <p class="publication">arXiv:2609.33137, revised December 2026</p>
+            <div class="record-links">
+              <a href="https://arxiv.org/abs/2609.33137" aria-label="arXiv preprint for classical and consecutive 321-avoidance">arXiv</a>
+            </div>
+          </li>
+          <li>
+            <p class="record-type">Honors thesis</p>
+            <h3>Recursive Dyck Path Bijections for Pattern Avoiding Permutations</h3>
+            <p class="byline">Floyd Liu · Macalester College, 2026</p>
+            <p class="publication">Recursive maps for all six patterns in S<sub>3</sub>, with correspondences between Dyck path statistics and Lehmer code statistics.</p>
+            <div class="record-links">
+              <a href="https://digitalcommons.macalester.edu/mathcs_honors/105/">Read the thesis</a>
+              <a href="lehmer_code_cal.html">Explore the bijections</a>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="container home-projects" aria-labelledby="selected-projects">
+      <div class="heading-row">
+        <h2 id="selected-projects">Selected projects</h2>
+        <a class="text-link" href="project.html">All projects</a>
+      </div>
+      <div class="project-grid">
+          <article class="project-card" id="akari">
+          <div class="project-image">
+            <img src="assets/akari-board.png" width="900" height="380" alt="A solved Akari board with dark walls and bulbs illuminating every open square." loading="lazy">
+          </div>
+          <div class="project-card-copy">
+            <p class="record-type">Discrete optimization</p>
+            <h3><a href="projects/akari/akari_lab.html">How Few Bulbs Does Akari Need?</a></h3>
+            <p>I model unnumbered Akari with integer programming and compare optimal solutions with greedy placement, testing how tie-breaking and lookahead affect the number of bulbs.</p>
+            <div class="record-links">
+              <a href="projects/akari/akari_lab.html">Interactive lab</a>
+              <a href="projects/akari/akari_presentation.html">Talk</a>
+              <a href="projects/akari/Akari_Report.pdf">Report</a>
+              <a href="https://github.com/flo0o0oyd/Akari-Integer-Program">GitHub</a>
+            </div>
+          </div>
+        </article>
+        <article class="project-card" id="fitzhugh-nagumo">
+          <div class="project-image project-image-wave">
+            <img src="projects/fitzhugh-nagumo/fhn-periodic-t8000.png" width="800" height="360" alt="Excitation and recovery fields at t = 8000 with periodic boundaries." loading="lazy">
+          </div>
+          <div class="project-card-copy">
+            <p class="record-type">Partial differential equations</p>
+            <h3><a href="projects/fitzhugh-nagumo/index.html">FitzHugh–Nagumo Waves</a></h3>
+            <p>We simulate excitation and recovery in two dimensions, comparing the evolution of waves under different boundary conditions up to t = 8000.</p>
+            <div class="record-links">
+              <a href="projects/fitzhugh-nagumo/index.html">Project details</a>
+              <a href="projects/fitzhugh-nagumo/index.html#long-time-waves">Watch t = 8000</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
-  
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-name">Floyd Liu</p>
+        <p class="footer-location">Saint Paul, Minnesota</p>
+      </div>
+      <nav aria-label="Contact and personal pages">
+        <a href="mailto:fliu3@macalester.edu">Email</a>
+        <a href="https://github.com/flo0o0oyd">GitHub</a>
+        <a href="https://www.linkedin.com/in/floyd-liu-a2423b319">LinkedIn</a>
+        <a href="gallery_v2.html">Photography</a>
+        <a href="cats.html">Cats</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>
