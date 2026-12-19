@@ -235,7 +235,7 @@ function initCatGarden() {
     const width = yard.clientWidth, height = yard.clientHeight;
     if (!width || !height) return;
     const size = cat.offsetWidth;
-    const mobile = width < 420;
+    const mobile = width < 420 && !yard.closest('.window-box');
     const cols = mobile ? 2 : cats.length;
     const row = mobile ? Math.floor(i / 2) : 0;
     const col = i % cols;
@@ -303,3 +303,4 @@ if (typeof document !== "undefined") {
 if (typeof module !== "undefined" && module.exports) {
   module.exports = {dyckHeights, sampleDyckPath, dyckStatistics, flippableCorners, flipDyckCorner};
 }
+

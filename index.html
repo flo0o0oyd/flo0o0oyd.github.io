@@ -7,7 +7,25 @@
   <title>Floyd Liu · Math &amp; other things</title>
   <link rel="icon" href="images/fenfen1.png" type="image/png">
   <link rel="stylesheet" href="assets/website.css">
-  <script src="assets/home.js" defer></script>
+  <script src="assets/home.js?v=windowsill" defer></script>
+  <style>
+    .cat-garden .garden-header {padding:1rem 1.15rem .85rem}
+    .window-box {margin:0 .8rem; position:relative; padding:6px 6px 0; border-radius:12px 12px 4px 4px; background:#ba8860;box-shadow:inset 0 0 0 1px #966842}
+    .window-glass {height:clamp(210px,22vw,265px); position:relative; border-radius:7px 7px 0 0;overflow:hidden;background:linear-gradient(#547ab1,#f3bb91 61%,#322e38 65%);isolation:isolate}
+    .window-glass iframe {position:absolute;inset:0;height:100%;width:100%;border:none;pointer-events:none}
+    .window-glass::after {content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 3px 11px #1d1c2159; background:linear-gradient(90deg,transparent 25%,#8e644a 25%,#efce9d calc(25% + 2px),#bb895e calc(25% + 7px),transparent calc(25% + 8px),transparent calc(75% - 8px),#82593f calc(75% - 8px),#edc99a calc(75% - 5px),#b78059 75%,transparent 75%)}
+    .window-open {position:absolute;inset:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;padding:14px 16px 0;text-decoration:none!important; background:linear-gradient(#09183163,transparent 38%);font:650 .85rem/1.4 var(--sans);color:#fff!important;text-shadow:0 1px 5px #12202c88;font-variant-numeric:tabular-nums}
+    .window-open:hover span:last-child {text-decoration:underline;text-underline-offset:4px}
+    .window-open:focus-visible {outline:3px solid white;outline-offset:-5px}
+    .window-box::after{content:"";display:block;height:34px;margin:0 -10px;background:linear-gradient(#fbe8c1,#dcb381 59%,#fff0ca 60%,#a26d4a 68%,#b68157 93%,#926443);border-radius:0 0 6px 6px}
+    .window-box .cat-yard {position:absolute;inset:auto 6px 1px;z-index:2;pointer-events:none;overflow:visible;height:98px;background:none}
+    .window-box .walking-cat {pointer-events:auto;top:auto!important;bottom:9px;transform:translateX(-50%);width:clamp(50px,14vw,91px);transition:left 3.8s ease-in-out}
+    .window-box .walking-cat::before {background:#70452c56}
+    .window-box .cat-reaction {font-size:clamp(10px,1.5vw,12px)}
+    .cat-garden .garden-link{background:transparent;padding:.5rem 1.1rem .65rem}
+    @media(max-width:540px){.window-glass::after{background:none}.window-open{font-size:.75rem;padding:12px 10px}.window-box{margin:0 .55rem}.window-box .walking-cat:first-child .cat-reaction{left:65%}.window-box .walking-cat:last-child .cat-reaction{left:35%}}
+    @media(prefers-reduced-motion:reduce){.window-box .walking-cat{transition:none}}
+  </style>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -72,23 +90,27 @@
     <section class="container cat-garden" aria-labelledby="cat-garden-title">
       <div class="garden-header">
         <div>
-          <h2 id="cat-garden-title">A little cat garden</h2>
-          <p>My pixel cats are wandering. Give them a pet!</p>
+          <h2 id="cat-garden-title">Cats on my windowsill</h2>
+          <p>Pet a cat or click the view to explore a day in Saint Paul.</p>
         </div>
         <div class="garden-tools">
           <span id="pet-count" role="status" aria-live="polite">0 pets ♡</span>
           <button id="cat-pause" type="button" class="mini-button ghost-button" aria-pressed="false">Pause cats</button>
         </div>
       </div>
-      <div class="cat-yard" id="cat-yard">
-        <span class="yard-speck speck-one" aria-hidden="true">✿</span>
-        <span class="yard-speck speck-two" aria-hidden="true">✿</span>
-        <span class="yard-speck speck-three" aria-hidden="true">✿</span>
-        <span class="yard-speck speck-four" aria-hidden="true">✿</span>
+      <div class="window-box">
+        <div class="window-glass">
+          <iframe title="Simulated view from my window in Saint Paul" src="projects/window-162.html?embed=1" loading="lazy" tabindex="-1" aria-hidden="true"></iframe>
+          <a class="window-open" href="projects/window-162.html" aria-label="Explore a day outside my window in Saint Paul">
+            <span>Saint Paul <time id="window-clock"></time></span><span>Explore the view ↗</span>
+          </a>
+        </div>
+        <div class="cat-yard" id="cat-yard">
         <button class="walking-cat" style="--start-x: 12%; --start-y: 43%;" aria-label="Pet pixel cat 1" type="button"><img src="images/fenfen1.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
         <button class="walking-cat" style="--start-x: 36%; --start-y: 65%;" aria-label="Pet pixel cat 2" type="button"><img src="images/fenfen2.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
         <button class="walking-cat" style="--start-x: 62%; --start-y: 43%;" aria-label="Pet pixel cat 3" type="button"><img src="images/fenfen1.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
         <button class="walking-cat" style="--start-x: 86%; --start-y: 60%;" aria-label="Pet pixel cat 4" type="button"><img src="images/fenfen2.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
+      </div>
       </div>
       <a class="garden-link" href="cats.html">Meet the real Fenfen →</a>
     </section>
@@ -189,5 +211,14 @@
       </nav>
     </div>
   </footer>
+  <script>
+    (() => {
+      const clock = document.getElementById('window-clock');
+      const ct = new Intl.DateTimeFormat('en-GB', {timeZone:'America/Chicago',hour:'2-digit',minute:'2-digit'});
+      const tick = () => { clock.textContent = ' · ' + ct.format(new Date()); };
+      tick(); setInterval(tick, 15000);
+    })();
+  </script>
 </body>
 </html>
+
