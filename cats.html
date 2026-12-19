@@ -218,7 +218,32 @@
       }
     }
   </style>
-</head>
+<style>.ff-portrait,.ff-desk {display:block; background-image:url("assets/fenfen-v2.png");background-size:800% 1600%;image-rendering:pixelated;background-repeat:no-repeat;aspect-ratio:1}
+#fenfen-flip{display:block;position:relative;flex:none;width:88px;height:61px;cursor:pointer;border:0;padding:0;margin:-7px 0 0;background:transparent;color:inherit;border-radius:12px}
+#fenfen-flip .ff-desk{position:absolute;bottom:0;left:0;width:100%;background-position:0% 53.3333333333%}
+#fenfen-flip:hover{background:#edd7b454}
+#fenfen-flip:focus-visible,#ff-scene button:focus-visible{outline:3px solid #a95934;outline-offset:2px}
+#ff-scene{font-family:inherit;color:#312a24;display:grid;grid-template-columns:minmax(160px,28%) 1fr;align-items:center;gap:clamp(20px,4vw,48px);text-align:left}
+#ff-scene .ff-stage{position:relative;isolation:isolate;overflow:hidden;align-self:stretch;display:grid;place-items:end center;min-height:208px;border-radius:20px;background:linear-gradient(#b7cecb,#e2e7cc 83%,#fbefd5 83%,#fbefd5 86%,#d5b386 86%)}
+#ff-scene[data-place="9"] .ff-stage,#ff-scene[data-place="11"] .ff-stage,#ff-scene[data-place="15"] .ff-stage{background:linear-gradient(#ddc0b7,#fae6ce 82%,#bdc9af 82%)}
+#ff-scene[data-place="14"] .ff-stage,#ff-scene[data-place="8"] .ff-stage{background:linear-gradient(#f5d6a0,#fff0cb 83%,#d9a269 83%)}
+#ff-scene[data-place="13"] .ff-stage{background:linear-gradient(#afc9c5,#e0ead8)}
+#ff-scene button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit}
+#ff-scene .ff-next{display:flex;justify-content:center;align-items:flex-end;position:absolute;inset:0;width:100%;height:100%;padding:0}
+#ff-scene .ff-next:focus-visible{outline-offset:-5px}
+#ff-scene .ff-portrait{width:min(184px,98%);margin-bottom:7px}
+#ff-scene[data-place="13"] .ff-portrait{margin-bottom:0;width:min(214px,100%)}
+#ff-scene .ff-pause{position:absolute;top:8px;right:8px;background:#fff9efdf;font-size:11px;font-weight:700;padding:5px 10px;border-radius:30px}
+#ff-scene .ff-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+#ff-scene .ff-buttons button{border:1px solid #dcd2bf;font-size:13px;font-weight:650;border-radius:30px;padding:7px 13px;line-height:1.4}
+#ff-scene .ff-buttons button[aria-pressed="true"]{background:#365844;color:#fffaf0;border-color:#365844}
+#ff-scene .ff-buttons button:hover{box-shadow:0 0 0 1px #51775c}
+#ff-scene .ff-note{font-size:15px;color:#5c5148;line-height:1.55;margin:14px 0 0;min-height:3.1em}
+#ff-scene h1{font-size:clamp(2.5rem,5vw,4rem)}
+@media(max-width:740px){#ff-scene{grid-template-columns:1fr;gap:20px}#ff-scene .ff-buttons button{font-size:12px;padding:6px 11px}#ff-scene .ff-stage{min-height:186px}#ff-scene[data-place="13"] .ff-portrait{width:180px} #ff-scene .ff-portrait{width:162px}}
+@media(max-width:440px){#fenfen-flip{width:70px;height:50px}}
+</style>
+<script defer src="assets/fenfen-v2.js"></script></head>
 
 <body>
   <header class="site-header">
@@ -236,13 +261,12 @@
   </header>
 
   <main class="cat-page">
-    <section class="cat-header">
-      <h1>Fenfen</h1>
-      <p>
-        A tiny archive of my cat — professional supervisor of midnight coding,
-        document reviewer, and part-time keyboard occupier.
-      </p>
-    </section>
+    <section class="cat-header" id="ff-scene" data-place="13">
+ <div class="ff-stage"><button class="ff-next" type="button" aria-label="Show the next Fenfen animation" title="Next animation"><span class="ff-portrait" aria-hidden="true" style="background-position:0% 86.66666667%"></span></button><button class="ff-pause" type="button">Pause</button></div>
+ <div><h1>Fenfen <span lang="zh" style="font:500 .45em serif;vertical-align:middle;letter-spacing:.05em">分分</span></h1>
+ <p class="ff-note" aria-live="polite">I call home. Fenfen takes up the entire screen.</p>
+ <div class="ff-buttons" role="group" aria-label="Fenfen’s daily routine"><button type="button" data-pose="13" data-caption="I call home. Fenfen takes up the entire screen." aria-pressed="true">Video call</button><button type="button" data-pose="8" data-caption="One white paw on the keyboard. On my homepage, she can flip a Dyck path corner." aria-pressed="false">Keyboard</button><button type="button" data-pose="9" data-caption="She hides behind the striped cushion. The ears give her away." aria-pressed="false">Cushion</button><button type="button" data-pose="14" data-caption="The top shelf is still under investigation." aria-pressed="false">Bookshelf</button><button type="button" data-pose="11" data-caption="Her paw gets a little closer to the trackpad every time I look away." aria-pressed="false">Long paw</button><button type="button" data-pose="12" data-caption="A different perspective on the same problem." aria-pressed="false">Belly up</button><button type="button" data-pose="10" data-caption="A split second before she tries to sniff the camera." aria-pressed="false">Nose lick</button><button type="button" data-pose="15" data-caption="The blanket needs just a few more stitches." aria-pressed="false">Kneading</button></div></div>
+ </section>
 
     <section class="cat-gallery">
       <article class="cat-card">

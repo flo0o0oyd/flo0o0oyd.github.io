@@ -25,7 +25,41 @@
     .cat-garden .garden-link{background:transparent;padding:.5rem 1.1rem .65rem}
     @media(max-width:540px){.window-glass::after{background:none}.window-open{font-size:.75rem;padding:12px 10px}.window-box{margin:0 .55rem}.window-box .walking-cat:first-child .cat-reaction{left:65%}.window-box .walking-cat:last-child .cat-reaction{left:35%}}
     @media(prefers-reduced-motion:reduce){.window-box .walking-cat{transition:none}}
+    #fenfen-sill {height:clamp(64px,19vw,128px)}
+    #fenfen-sill .walking-cat{--size:clamp(64px,19vw,128px);width:var(--size);height:var(--size);bottom:5px;transition:none;transform:translateX(-50%);padding:0}
+    #fenfen-sill .walking-cat::before{inset:auto 16% 4%;height:7%;background:#653a285c}
+    #fenfen-sill [data-action="Watch"]::before,#fenfen-sill [data-action="Sit"]::before,#fenfen-sill [data-action="Purr"]::before,#fenfen-sill [data-action="Wash"]::before{inset:auto 25% 4%}
+    #fenfen-sill .walking-cat:focus-visible{outline:3px solid #fff;outline-offset:1px}
+    .fenfen-sprite{display:block;width:100%;height:100%;background-image:url("assets/fenfen-v2.png");background-size:800% 1600%;background-repeat:no-repeat;image-rendering:pixelated;transform:scaleX(var(--face,1));filter:drop-shadow(0 -1px 0 #fff3);pointer-events:none}
+    #fenfen-sill .cat-reaction{top:12%;font-size:clamp(11px,1.4vw,14px);padding:.23rem .5rem}
+    #fenfen-sill .walking-cat:hover .fenfen-sprite{filter:drop-shadow(0 -1px 1px #fff9)}
+    @media(max-width:320px){#fenfen-sill .walking-cat{--size:18vw}}
+.ff-portrait,.ff-desk {display:block; background-image:url("assets/fenfen-v2.png");background-size:800% 1600%;image-rendering:pixelated;background-repeat:no-repeat;aspect-ratio:1}
+#fenfen-flip{display:block;position:relative;flex:none;width:88px;height:61px;cursor:pointer;border:0;padding:0;margin:-7px 0 0;background:transparent;color:inherit;border-radius:12px}
+#fenfen-flip .ff-desk{position:absolute;bottom:0;left:0;width:100%;background-position:0% 53.3333333333%}
+#fenfen-flip:hover{background:#edd7b454}
+#fenfen-flip:focus-visible,#ff-scene button:focus-visible{outline:3px solid #a95934;outline-offset:2px}
+#ff-scene{font-family:inherit;color:#312a24;display:grid;grid-template-columns:minmax(160px,28%) 1fr;align-items:center;gap:clamp(20px,4vw,48px);text-align:left}
+#ff-scene .ff-stage{position:relative;isolation:isolate;overflow:hidden;align-self:stretch;display:grid;place-items:end center;min-height:208px;border-radius:20px;background:linear-gradient(#b7cecb,#e2e7cc 83%,#fbefd5 83%,#fbefd5 86%,#d5b386 86%)}
+#ff-scene[data-place="9"] .ff-stage,#ff-scene[data-place="11"] .ff-stage,#ff-scene[data-place="15"] .ff-stage{background:linear-gradient(#ddc0b7,#fae6ce 82%,#bdc9af 82%)}
+#ff-scene[data-place="14"] .ff-stage,#ff-scene[data-place="8"] .ff-stage{background:linear-gradient(#f5d6a0,#fff0cb 83%,#d9a269 83%)}
+#ff-scene[data-place="13"] .ff-stage{background:linear-gradient(#afc9c5,#e0ead8)}
+#ff-scene button{font:inherit;cursor:pointer;border:0;background:transparent;color:inherit}
+#ff-scene .ff-next{display:flex;justify-content:center;align-items:flex-end;position:absolute;inset:0;width:100%;height:100%;padding:0}
+#ff-scene .ff-next:focus-visible{outline-offset:-5px}
+#ff-scene .ff-portrait{width:min(184px,98%);margin-bottom:7px}
+#ff-scene[data-place="13"] .ff-portrait{margin-bottom:0;width:min(214px,100%)}
+#ff-scene .ff-pause{position:absolute;top:8px;right:8px;background:#fff9efdf;font-size:11px;font-weight:700;padding:5px 10px;border-radius:30px}
+#ff-scene .ff-buttons{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+#ff-scene .ff-buttons button{border:1px solid #dcd2bf;font-size:13px;font-weight:650;border-radius:30px;padding:7px 13px;line-height:1.4}
+#ff-scene .ff-buttons button[aria-pressed="true"]{background:#365844;color:#fffaf0;border-color:#365844}
+#ff-scene .ff-buttons button:hover{box-shadow:0 0 0 1px #51775c}
+#ff-scene .ff-note{font-size:15px;color:#5c5148;line-height:1.55;margin:14px 0 0;min-height:3.1em}
+#ff-scene h1{font-size:clamp(2.5rem,5vw,4rem)}
+@media(max-width:740px){#ff-scene{grid-template-columns:1fr;gap:20px}#ff-scene .ff-buttons button{font-size:12px;padding:6px 11px}#ff-scene .ff-stage{min-height:186px}#ff-scene[data-place="13"] .ff-portrait{width:180px} #ff-scene .ff-portrait{width:162px}}
+@media(max-width:440px){#fenfen-flip{width:70px;height:50px}}
   </style>
+  <script defer src="assets/fenfen-v2.js"></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -68,9 +102,9 @@
       <section class="playground" aria-labelledby="playground-title">
         <div class="playground-heading">
           <h2 id="playground-title">Dyck path playground</h2>
-          <span class="playground-mascot" aria-hidden="true">✦</span>
+          <button type="button" id="fenfen-flip" title="Let Fenfen flip a corner" aria-label="Let Fenfen flip one Dyck path corner"><span class="ff-desk" aria-hidden="true"></span></button>
         </div>
-        <p class="playground-instructions" id="dyck-help">Click a corner to flip it, or generate a new path. Stay above the baseline!</p>
+        <p class="playground-instructions" id="dyck-help">Flip a corner, or tap Fenfen to let her choose one.</p>
         <canvas id="dyck-canvas" width="550" height="225" aria-describedby="dyck-help" aria-label="Interactive Dyck path; use the Flip a corner button for keyboard interaction.">An interactive Dyck path diagram.</canvas>
         <div class="playground-controls">
           <label class="n-control" for="dyck-n"><span>Size <output id="dyck-n-label" for="dyck-n">8</output></span><input id="dyck-n" type="range" min="3" max="12" value="8"></label>
@@ -105,12 +139,11 @@
             <span>Saint Paul <time id="window-clock"></time></span><span>Explore the view ↗</span>
           </a>
         </div>
-        <div class="cat-yard" id="cat-yard">
-        <button class="walking-cat" style="--start-x: 12%; --start-y: 43%;" aria-label="Pet pixel cat 1" type="button"><img src="images/fenfen1.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
-        <button class="walking-cat" style="--start-x: 36%; --start-y: 65%;" aria-label="Pet pixel cat 2" type="button"><img src="images/fenfen2.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
-        <button class="walking-cat" style="--start-x: 62%; --start-y: 43%;" aria-label="Pet pixel cat 3" type="button"><img src="images/fenfen1.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
-        <button class="walking-cat" style="--start-x: 86%; --start-y: 60%;" aria-label="Pet pixel cat 4" type="button"><img src="images/fenfen2.png" alt="" width="640" height="640"><span class="cat-reaction" aria-hidden="true"></span></button>
-      </div>
+        <div class="cat-yard" id="fenfen-sill">
+          <button type="button" class="walking-cat" aria-label="Pet the sleepy cat" style="--start-x:13.5%"><span class="fenfen-sprite" style="background-position:0% 26.666666666666668%" aria-hidden="true"></span><span class="cat-reaction" aria-hidden="true"></span></button>
+          <button type="button" class="walking-cat" aria-label="Pet the explorer" style="--start-x:43%"><span class="fenfen-sprite" style="background-position:0% 6.666666666666667%" aria-hidden="true"></span><span class="cat-reaction" aria-hidden="true"></span></button>
+          <button type="button" class="walking-cat" aria-label="Pet the window watcher" style="--start-x:85.5%"><span class="fenfen-sprite" style="background-position:0% 20%" aria-hidden="true"></span><span class="cat-reaction" aria-hidden="true"></span></button>
+        </div>
       </div>
       <a class="garden-link" href="cats.html">Meet the real Fenfen →</a>
     </section>
